@@ -18,10 +18,10 @@
         "url": "git+ssh://git@github.com/enormora/clock.git"
     },
     "devDependencies": {
-        "@enormora/eslint-config-base": "0.0.89",
-        "@enormora/eslint-config-mocha-node-assert": "0.0.41",
+        "@enormora/eslint-config-base": "0.0.90",
+        "@enormora/eslint-config-mocha-node-assert": "0.0.42",
         "@enormora/eslint-config-node": "0.0.57",
-        "@enormora/eslint-config-typescript": "0.0.93",
+        "@enormora/eslint-config-typescript": "0.0.94",
         "@enormora/tsconfig-node": "0.0.3",
         "@packtory/cli": "0.0.132",
         "@types/mocha": "10.0.10",
