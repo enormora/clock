@@ -1,6 +1,6 @@
 import { baseConfig } from '@enormora/eslint-config-base';
 import { mochaNodeAssertConfig } from '@enormora/eslint-config-mocha-node-assert';
-import { nodeConfig } from '@enormora/eslint-config-node';
+import { nodeConfig, nodeEntryPointFileConfig } from '@enormora/eslint-config-node';
 import { typescriptConfig } from '@enormora/eslint-config-typescript';
 
 export default [
@@ -103,6 +103,10 @@ export default [
             '@cspell/spellchecker': 'off',
             'import/no-default-export': 'off'
         }
+    },
+    {
+        ...nodeEntryPointFileConfig,
+        files: [ 'packtory.config.js' ]
     },
     {
         files: [ '**/*.test.ts' ],
