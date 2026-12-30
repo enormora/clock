@@ -1,0 +1,23 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "entry": [
+        "source/index.ts!",
+        "source/clock.entry-point.ts!",
+        "source/temporal-clock.entry-point.ts!",
+        "source/deterministic-clock.ts!",
+        "source/**/*.test.ts",
+        "tool-configurations/*.config.js",
+        "packtory.config.js"
+    ],
+    "project": [
+        "source/**/*.ts!",
+        "!source/**/*.test.ts!",
+        "*.js",
+        "tool-configurations/*.js"
+    ],
+    "ignoreDependencies": [
+        "@ls-lint/ls-lint",
+        "c8",
+        "jscpd"
+    ]
+}

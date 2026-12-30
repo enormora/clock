@@ -1,6 +1,6 @@
 import { baseConfig } from '@enormora/eslint-config-base';
 import { mochaNodeAssertConfig } from '@enormora/eslint-config-mocha-node-assert';
-import { nodeConfig, nodeEntryPointFileConfig } from '@enormora/eslint-config-node';
+import { nodeConfig, nodeConfigFileConfig, nodeEntryPointFileConfig } from '@enormora/eslint-config-node';
 import { typescriptConfig } from '@enormora/eslint-config-typescript';
 
 export default [
@@ -59,7 +59,7 @@ export default [
         }
     },
     {
-        files: [ 'source/clock.entry-point.ts', 'source/temporal-clock.entry-point.ts' ],
+        files: [ 'source/runtime-timers.ts' ],
         rules: {
             'node/prefer-global/timers': 'off'
         }
@@ -88,10 +88,7 @@ export default [
         }
     },
     {
-        files: [
-            'source/clock.entry-point.ts',
-            'source/temporal-clock.entry-point.ts'
-        ],
+        files: [ 'source/runtime-timers.ts', 'source/temporal-clock.entry-point.ts' ],
         rules: {
             'unicorn/no-global-object-property-assignment': 'off',
             'unicorn/no-unnecessary-global-this': 'off'
@@ -103,6 +100,10 @@ export default [
             '@cspell/spellchecker': 'off',
             'import/no-default-export': 'off'
         }
+    },
+    {
+        ...nodeConfigFileConfig,
+        files: [ 'tool-configurations/*.config.js' ]
     },
     {
         ...nodeEntryPointFileConfig,

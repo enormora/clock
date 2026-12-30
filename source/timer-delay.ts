@@ -1,4 +1,4 @@
-export function validateFiniteDelayInMilliseconds(delayInMilliseconds: number): void {
+function validateFiniteDelayInMilliseconds(delayInMilliseconds: number): void {
     if (!Number.isFinite(delayInMilliseconds)) {
         throw new TypeError('Invalid delay, must be a finite number');
     }
