@@ -31,9 +31,7 @@ export type Clock = {
     readonly clearInterval: (intervalIdentifier: IntervalIdentifier) => void;
 };
 
-export type ClockDependencies = {
-    readonly currentDate: () => Date;
-    readonly currentUnixEpochMilliseconds: () => number;
+export type TimerDependencies = {
     readonly monotonicTimeOriginMilliseconds: number;
     readonly currentMonotonicMilliseconds: () => number;
     readonly setTimeout: Clock['setTimeout'];
@@ -42,38 +40,56 @@ export type ClockDependencies = {
     readonly clearInterval: Clock['clearInterval'];
 };
 
+export type ClockDependencies = TimerDependencies & {
+    readonly currentDate: () => Date;
+    readonly currentUnixEpochMilliseconds: () => number;
+};
+
+type ClockReadings = ClockDependencies & {
+    readonly currentUnixEpochMicroseconds: () => bigint;
+};
+
 function millisecondsToMicroseconds(milliseconds: number): bigint {
     return BigInt(Math.floor(milliseconds * Number(microsecondsPerMillisecond)));
 }
 
-export function createClock(dependencies: ClockDependencies): Clock {
+export function createClockFromReadings(readings: ClockReadings): Clock {
     return {
         get currentDate() {
-            return dependencies.currentDate();
+            return readings.currentDate();
         },
 
         get currentUnixEpochMilliseconds() {
-            return dependencies.currentUnixEpochMilliseconds();
+            return readings.currentUnixEpochMilliseconds();
         },
 
         get currentUnixEpochMicroseconds() {
-            return millisecondsToMicroseconds(dependencies.currentUnixEpochMilliseconds());
+            return readings.currentUnixEpochMicroseconds();
         },
 
         get monotonicTimeOriginUnixEpochMicroseconds() {
-            return millisecondsToMicroseconds(dependencies.monotonicTimeOriginMilliseconds);
+            return millisecondsToMicroseconds(readings.monotonicTimeOriginMilliseconds);
         },
 
         get currentMonotonicMicroseconds() {
-            return millisecondsToMicroseconds(dependencies.currentMonotonicMilliseconds());
+            return millisecondsToMicroseconds(readings.currentMonotonicMilliseconds());
         },
 
-        setTimeout: dependencies.setTimeout,
+        setTimeout: readings.setTimeout,
 
-        clearTimeout: dependencies.clearTimeout,
+        clearTimeout: readings.clearTimeout,
 
-        setInterval: dependencies.setInterval,
+        setInterval: readings.setInterval,
 
-        clearInterval: dependencies.clearInterval
+        clearInterval: readings.clearInterval
     };
+}
+
+export function createClock(dependencies: ClockDependencies): Clock {
+    return createClockFromReadings({
+        ...dependencies,
+        currentUnixEpochMicroseconds() {
+            return millisecondsToMicroseconds(dependencies.currentUnixEpochMilliseconds());
+        }
+    });
 }
