@@ -103,7 +103,7 @@ jobs:
                   echo "Verified ${spec} has a registered provenance attestation."
             - name: Verify the exact release commit
               working-directory: target/release-source
-              run: npx just test
+              run: npx just lint test
             - name: Publish release
               id: publish-release
               working-directory: target/release-source
