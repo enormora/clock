@@ -103,7 +103,7 @@ export default [
     },
     {
         ...nodeConfigFileConfig,
-        files: [ 'tool-configurations/*.config.js' ]
+        files: [ 'eslint.config.js', 'packtory.config.js', 'tool-configurations/*.config.js' ]
     },
     {
         ...nodeEntryPointFileConfig,
