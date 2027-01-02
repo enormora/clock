@@ -24,7 +24,7 @@
         "@enormora/eslint-config-typescript": "0.0.98",
         "@enormora/tsconfig-node": "0.0.3",
         "@ls-lint/ls-lint": "2.3.2",
-        "@packtory/cli": "0.0.132",
+        "@packtory/cli": "0.0.133",
         "@types/mocha": "10.0.10",
         "c8": "12.0.0",
         "dependency-cruiser": "18.9.1",
